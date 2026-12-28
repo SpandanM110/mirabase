@@ -61,7 +61,7 @@ Use `http://127.0.0.1:4010/mcp/lean` for the six short tools, or `http://127.0.0
 
 ## Check that it works
 
-Open **Settings → AI → MCP Servers** in Zed. The status dot next to `mirabase` should turn green with the tooltip **"Server is active"**.
+Open **Settings → AI → General → MCP Servers** in Zed. The status dot next to `mirabase` should turn green with the tooltip **"Server is active"** (checked on Zed 1.33.0 on Windows against the starter).
 
 Then test across two threads in the Agent Panel (mentioning Mirabase by name helps the model choose the tools):
 
