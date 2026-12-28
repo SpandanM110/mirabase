@@ -38,6 +38,7 @@ Keep the settings and servers already in the file.
 A self-hosted engine has no OAuth sign-in. Start the starter (see "Before you start" in [`examples/README.md`](../../examples/README.md)) and issue a key for Zed in your `mirabase` checkout:
 
 ```bash
+docker compose -f compose.quickstart.yml up -d --wait
 ./scripts/self-host.sh agent --starter --name zed
 ```
 
