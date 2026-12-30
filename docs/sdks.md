@@ -141,6 +141,12 @@ node scripts/build-console.mjs && go build -o bin/mirabase ./cmd/mirabase
 
 A binary built without that step (a plain `go build` or `go install`) serves a smaller dashboard instead (queue and usage, agent hosts and keys, Spaces and files, retrieval), which `mirabase web --classic` also opens.
 
+### Preview a pull
+
+Run `mirabase pull ./notes --space default --dry-run` to list the files that would download and see the counts without fetching file contents, creating directories or writing a manifest. Locally edited files are kept. Add `--force` to see which edits a real pull would overwrite. Keep `--dry-run` in the command to preview only.
+
+For scripts, `--json` returns one object with `dry_run: true` and a `files` array. With `--text`, only a real pull can tell which files have no text version.
+
 ### What sync leaves out
 
 `sync` and a mount keep some paths on your machine only, so that an imported folder holds what somebody wrote and nothing else:
@@ -254,4 +260,4 @@ The Claude Code plugin lives in its own repository, [mirabase/skills](https://gi
 
 ## Framework integrations
 
-Integrations for the Vercel AI SDK, LangChain and LangGraph (TypeScript and Python), LlamaIndex, the OpenAI Agents SDK (TypeScript and Python), Mastra and CrewAI, and MCP install assets, are in `integrations/`. They are released with the SDKs under the same version and take the SDK of their own minor version. They are on npm (`@mirabase/vercel-ai`, `@mirabase/langchain`, `@mirabase/langgraph`, `@mirabase/mastra`, `@mirabase/openai-agents`, `@mirabase/mcp`, `@mirabase/migrate`) and PyPI (`mirabase-langchain`, `mirabase-langgraph`, `mirabase-llamaindex`, `mirabase-crewai`, `mirabase-openai-agents`); [integrations/README.md](../integrations/README.md) says how to install each and how to build them from this repository. Runnable projects that use them are in [examples/](../examples/README.md), with a stand-in model so that answers and memory work without a model key. [Framework integrations](integrations.md) has a short example and a guide for each. A Google ADK integration (`mirabase-google-adk`: memory service and tools) is in `integrations/python/google-adk/`; it is tested with the others but held back from releases, so build it from this repository.
+Integrations for the Vercel AI SDK, LangChain and LangGraph (TypeScript and Python), LlamaIndex, the OpenAI Agents SDK (TypeScript and Python), Mastra and CrewAI, and MCP install assets, are in `integrations/`. They are released with the SDKs under the same version and take the SDK of their own minor version. They are on npm (`@mirabase/vercel-ai`, `@mirabase/langchain`, `@mirabase/langgraph`, `@mirabase/mastra`, `@mirabase/openai-agents`, `@mirabase/mcp`, `@mirabase/migrate`) and PyPI (`mirabase-langchain`, `mirabase-langgraph`, `mirabase-llamaindex`, `mirabase-crewai`, `mirabase-openai-agents`); [integrations/README.md](../integrations/README.md) says how to install each and how to build them from this repository. Runnable projects that use them are in [examples/](../examples/README.md), with a stand-in model so that answers and memory work without a model key. [Framework integrations](integrations.md) has a short example and a guide for each. A Google ADK integration (`mirabase-google-adk`: memory service and tools) is in `integrations/python/google-adk/`, and a Haystack integration (`mirabase-haystack`: retriever) in `integrations/python/haystack/`; both are tested with the others but held back from releases, so build them from this repository.
